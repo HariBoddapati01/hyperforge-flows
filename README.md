@@ -42,7 +42,7 @@ hyperforge-core is the backstop if even the destroy step dies.
 
 | Script | State | Does |
 |--------|-------|------|
-| `wait-for-guest.sh` | ✅ functional | Polls via SSM for the sentinel file the host AMIs drop once the guest VM is up (`/var/run/hyperforge-guest-started` on Linux, `C:\hyperforge\guest-started` on Windows) |
+| `wait-for-guest.sh` | ✅ functional | Polls via SSM for the sentinel the host userdata drops: `guest-started` once the guest VM is running (`/var/run/hyperforge-guest-started` on Linux, `C:\hyperforge\guest-started` on Windows), or `guest-failed`, which ends the wait at once with the host's error |
 | `collect-artifacts.sh` | 🔶 partial | Grabs host console log; hypervisor + guest log collection TODO |
 | `deploy-product.sh` | ⛔ placeholder | **Exits 1 on purpose** — wire in the product's real install mechanism |
 | `run-tests.sh` | ⛔ placeholder | **Exits 1 on purpose** — point at the real e2e suite |
